@@ -6,5 +6,14 @@ use Illuminate\Database\Eloquent\Model;
 
 class Profile extends Model
 {
-    //
+    protected $table = 'profiles';
+    protected $fillable = [
+        'user_id',
+        'name',
+        'email',
+        'password',
+        'role',
+        'is_active',
+        'remember_token',
+    ];
 }
