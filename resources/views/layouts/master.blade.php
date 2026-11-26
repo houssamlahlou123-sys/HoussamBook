@@ -24,6 +24,22 @@
                         <li class="nav-item">
                             <a class="nav-link {{ Request::routeIs('register') ? 'active' : '' }}" href="{{ route('register') }}">Register</a>
                         </li>
+                        @auth
+                        <li class="nav-item">
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="btn btn-link nav-link">Logout</button>
+                            </form>
+                            <form method="POST" action="{{ route('signin') }}">
+                                @csrf
+                                <button type="submit" class="btn btn-link nav-link">Sign In</button>
+                            </form>
+                        </li>
+                        @else
+                        <li class="nav-item">
+                            <a class="nav-link {{ Request::routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">Login</a>
+                        </li>
+                        @endauth
                         <li class="nav-item">
                             <a class="nav-link {{ Request::routeIs('profile') ? 'active' : '' }}" href="{{ route('profile') }}">Profile</a>
                         </li>
