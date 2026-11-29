@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Profile;
 use Illuminate\Database\Seeder;
 
 class ProfileSeeder extends Seeder
@@ -12,6 +12,13 @@ class ProfileSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        Profile::query()->updateOrCreate(
+            ['email' => 'houssam.lahlou123@gmail.com'],
+            [
+                'name' => 'Houssam El hlou',
+                'password' => bcrypt('Houssam@oussama@123'),
+                'role' => 'admin',
+            ],
+        );
     }
 }

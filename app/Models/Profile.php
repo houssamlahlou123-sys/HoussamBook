@@ -2,18 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
-class Profile extends Model
+class Profile extends Authenticatable
 {
+    use Notifiable;
+
     protected $table = 'profiles';
     protected $fillable = [
-        'user_id',
         'name',
         'email',
         'password',
         'role',
         'is_active',
+        'remember_token',
+    ];
+
+    protected $hidden = [
         'remember_token',
     ];
 }

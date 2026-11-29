@@ -33,10 +33,10 @@
                         </li>
                         @else
                         <li class="nav-item">
-                            <a class="nav-link {{ Request::routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">Login</a>
+                            <a class="nav-link {{ Request::routeIs('loginForm') ? 'active' : '' }}" href="{{ route('loginForm') }}">Login</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link {{ Request::routeIs('signup') ? 'active' : '' }}" href="{{ route('signup') }}">Sign Up</a>
+                            <a class="nav-link {{ Request::routeIs('signupForm') ? 'active' : '' }}" href="{{ route('signupForm') }}">Sign Up</a>
                         </li>
                         @endauth
                         <li class="nav-item">
