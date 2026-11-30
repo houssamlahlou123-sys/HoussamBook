@@ -18,7 +18,7 @@ class AuthController extends Controller
 
     public function login(Request $request, AuthFormRequest $formRequest) {
         $credentials = $formRequest->validated();
-        if(Auth::attempt($credentials)){
+        if(Auth::attempt($credentials) && Auth::user()->is_active == 1 && Auth::user()->role == 'user') {
             $request->session()->regenerate();
             return to_route('home');
         }else{
@@ -39,5 +39,12 @@ class AuthController extends Controller
         Auth::login($user);
 
         return to_route('loginForm')->with('success', 'Account created successfully. Please log in.');
+    }
+
+    public function logout(Request $request) {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return to_route('loginForm');
     }
 }

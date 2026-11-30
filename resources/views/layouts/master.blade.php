@@ -21,15 +21,18 @@
                 
                 <div class=" navbar" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
+                        @auth
                         <li class="nav-item">
                             <a class="nav-link {{ Request::routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Home</a>
                         </li>
-                        @auth
                         <li class="nav-item">
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit" class="btn btn-link nav-link">Logout</button>
                             </form>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ Request::routeIs('profile') ? 'active' : '' }}" href="{{ route('profile') }}">Profile</a>
                         </li>
                         @else
                         <li class="nav-item">
@@ -39,9 +42,7 @@
                             <a class="nav-link {{ Request::routeIs('signupForm') ? 'active' : '' }}" href="{{ route('signupForm') }}">Sign Up</a>
                         </li>
                         @endauth
-                        <li class="nav-item">
-                            <a class="nav-link {{ Request::routeIs('profile') ? 'active' : '' }}" href="{{ route('profile') }}">Profile</a>
-                        </li>
+                        
                     </ul>
                 </div>
             </div>
