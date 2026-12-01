@@ -10,11 +10,14 @@ class Profile extends Authenticatable
     use Notifiable;
 
     protected $table = 'profiles';
+
     protected $fillable = [
         'name',
         'email',
+        'picture',
         'password',
         'role',
+        'date',
         'is_active',
         'remember_token',
     ];

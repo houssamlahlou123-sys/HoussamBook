@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Profile;
 use App\Models\User;
 
 return [
@@ -62,15 +63,15 @@ return [
     */
 
     'providers' => [
-        //'users' => [
+        // 'users' => [
         //    'driver' => 'eloquent',
         //   'model' => env('AUTH_MODEL', User::class),
-        //],
+        // ],
 
-         'users' => [
-             'driver' => 'database',
-             'table' => 'profiles',
-         ],
+        'users' => [
+            'driver' => 'eloquent',
+            'model' => env('AUTH_MODEL', Profile::class),
+        ],
     ],
 
     /*
