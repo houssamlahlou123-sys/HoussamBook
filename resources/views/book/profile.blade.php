@@ -17,6 +17,9 @@
                         </div>
                         </label>
                     </form>
+                    @error('picture')
+                        <x-alert type="danger" :message="$message" />
+                    @enderror
                 </div>
                 <div class="col-9">
                     <form action="{{ route('profile.update') }}" method="POST">
@@ -24,10 +27,25 @@
                         @method('PUT')
                         <label for="name">Name:</label>
                         <input type="text" id="name" name="name" value="{{ auth()->user()->name }}" class="form-control mb-3 border border-dark rounded bg-light" >
+                        @error('name')
+                            @foreach($errors->get('name') as $message)
+                                <x-alert type="danger" :message="$message" />
+                            @endforeach
+                        @enderror
                         <label for="email">Email:</label>
                         <input type="email" id="email" name="email" value="{{ auth()->user()->email }}" class="form-control mb-3 border border-dark rounded bg-light" >
+                        @error('email')
+                            @foreach($errors->get('email') as $message)
+                                <x-alert type="danger" :message="$message" />
+                            @endforeach
+                        @enderror
                         <label for="date">Date of Birth:</label>
                         <input type="date" id="date" name="date" value="{{ date('Y-m-d', strtotime(auth()->user()->date)) }}" class="form-control mb-3 border border-dark rounded bg-light">
+                        @error('date')
+                            @foreach($errors->get('date') as $message)
+                                <x-alert type="danger" :message="$message" />
+                            @endforeach
+                        @enderror
                         <button type="submit" class="btn btn-primary">Update Profile</button>
                     </form>
                 </div>

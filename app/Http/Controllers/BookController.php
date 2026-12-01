@@ -6,6 +6,10 @@ use App\Http\Requests\ImageRequest;
 use App\Http\Requests\ProfileFormRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+use App\Models\Profile;
+use App\Http\Requests\ChangePasswordRequest;
 
 class BookController extends Controller
 {
@@ -45,5 +49,21 @@ class BookController extends Controller
     public function showChangePasswordForm()
     {
         return view('book.changePassword');
+    }
+
+    public function changePassword(ChangePasswordRequest $formRequest){
+        $validationData = $formRequest->validated();
+        $user = Auth::user();
+        if (!Hash::check($validationData['current_password'], $user->password)) {
+            return back()->withErrors([
+                'current_password' => 'The current password is incorrect.',
+            ]);
+        }
+    
+        $user->password = Hash::make($validationData['password']);
+        $user->save();
+
+        return back()->with('successModification', 'Password changed successfully.');
+        
     }
 }
