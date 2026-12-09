@@ -16,7 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
     $middleware->redirectGuestsTo(fn (Request $request) => route('loginForm'));
     $middleware->redirectUsersTo(fn (Request $request) => route('profile'));
-})
+    $middleware->trustProxies(at: '*');
+}
+)
         
     
     ->withExceptions(function (Exceptions $exceptions): void {
@@ -24,3 +26,4 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
     })->create();
+     

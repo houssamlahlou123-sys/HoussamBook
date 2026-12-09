@@ -20,6 +20,7 @@ class Profile extends Authenticatable
         'date',
         'is_active',
         'remember_token',
+        'otp',
     ];
 
     protected $hidden = [

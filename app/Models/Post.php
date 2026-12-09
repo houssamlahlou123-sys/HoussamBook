@@ -10,6 +10,7 @@ class Post extends Model
     protected $table = 'posts';
     protected $fillable = [
         'user_id',
+        'type',
         'title',
         'content',
         'image',

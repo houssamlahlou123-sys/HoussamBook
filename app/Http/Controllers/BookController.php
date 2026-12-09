@@ -9,13 +9,16 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use App\Models\Profile;
+use App\Models\Post;
 use App\Http\Requests\ChangePasswordRequest;
 
 class BookController extends Controller
 {
     public function index()
     {
-        return view('book.index');
+        $data = Post::latest()->get();
+
+        return view('book.index',compact('data'));
     }
 
     public function profile()
