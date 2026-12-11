@@ -8,7 +8,7 @@
 @section('contentAuth')
     <div class="login-box verfy">
         <div class="step">
-            <span>Step 2 of 2 • Account Security</span>
+            <span>Step @if ( session()->has('stepPsw')){{ session('stepPsw')}}@else 2 of 2 @endif • Account Security</span>
         </div>
         <div class="iconSec">
             <i class="bi bi-shield-lock"></i>

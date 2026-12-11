@@ -65,7 +65,7 @@ class BookController extends Controller
     
         $user->password = Hash::make($validationData['password']);
         $user->save();
-
+        
         return back()->with('successModification', 'Password changed successfully.');
         
     }

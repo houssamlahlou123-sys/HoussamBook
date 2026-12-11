@@ -3,7 +3,6 @@
 @section('profileContent')
 <div class="profile-grid row g-4 align-items-start">
 
-    <!-- الجهة اليسرى: نصائح الأمان (باش يبقى نفس توازن صفحة Profile) -->
     <div class="col-12 col-lg-4">
         <div class="profile-sidebar security-sidebar text-start align-items-start">
             <div class="security-icon-badge">
@@ -56,6 +55,10 @@
                             placeholder="Enter your current password"
                             required
                         >
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="password" class="form-label mb-0"></label>
+                            <a href="{{ route('email.email') }}" role="button" class="forgot-link">Forgot password?</a>
+                        </div>
                         <button type="button" class="password-toggle-btn" onclick="togglePassword('current_password', this)" aria-label="Toggle password visibility">
                             <i class="bi bi-eye"></i>
                         </button>

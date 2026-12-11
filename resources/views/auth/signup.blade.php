@@ -123,8 +123,8 @@
                     <span>or</span>
                 </div>
 
-                <!-- زر التسجيل بحساب Google -->
-                <a href="#" class="btn-google">
+               
+                <a href="{{ route('redirect') }}" class="btn-google">
                     <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="20" height="20">
                     <span>Sign up with Google</span>
                 </a>

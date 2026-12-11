@@ -28,7 +28,7 @@
             <div class="mb-4">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                     <label for="password" class="form-label mb-0">Password</label>
-                    <a href="#" class="forgot-link">Forgot password?</a>
+                    <a href="{{ route('email.email') }}" role="button" class="forgot-link">Forgot password?</a>
                 </div>
                 <input
                     type="password"
@@ -53,10 +53,15 @@
 
         </form>
         
+        @if ($errors->any())
+            @foreach ($errors->all() as $mesg)
+                <small style="color: red;">{{ $mesg }}</small>
+            @endforeach
+        @endif
         <div class="auth-divider">
             <span>or</span>
         </div>
-        <a href="{{ route('home') }}" class="btn-google">
+        <a href="{{ route('redirect') }}" class="btn-google">
                 <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="20" height="20">
             <span>Login with Google</span>
         </a>
@@ -70,11 +75,6 @@
             <p>Don't have an account? <a href="{{ route('signupForm') }}">Sign up</a></p>
         </div>
     </div>
-    @if ($errors->any())
-        @foreach ($errors->all() as $mesg)
-            <small style="color: red;">{{ $mesg }}</small>
-        @endforeach
-    @endif
     <div class="login-footer">
         © {{ date('Y') }} HoussamBook. All rights reserved.
     </div>
