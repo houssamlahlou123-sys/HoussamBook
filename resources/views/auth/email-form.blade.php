@@ -1,7 +1,7 @@
 @extends('layouts.masterAuth')
 @section('image',  asset('images/bg-lgn3.png') )
 @section('title', 'email-form')
-@section('page-context','Connect, share, and stay close with the people in your life.')
+@section('description', 'Forgot your password? Enter your email and we’ll help you back in.')
 
 @section('contentAuth')
     <div class="login-box form-box verfy">

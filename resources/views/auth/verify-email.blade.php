@@ -1,7 +1,7 @@
 @extends('layouts.masterAuth')
 @section('image',asset('images/bg-vrf.png'))
 @section('title', 'verify-email')
-@section('page-context','Just one quick step to keep your account secure and connect with friends on HoussamBook.')
+@section('page-context','Check your inbox and verify your code to keep your account safe.')
 
 
 

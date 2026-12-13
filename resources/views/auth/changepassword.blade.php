@@ -1,7 +1,7 @@
 @extends('layouts.masterAuth')
 @section('image',  asset('images/bg-lgn3.png') )
 @section('title', 'change-password')
-@section('page-context','Connect, share, and stay close with the people in your life.')
+@section('page-context','Create a strong new password and get right back to your feed.')
 
 @section('contentAuth')
     <div class="login-box form-box psw">

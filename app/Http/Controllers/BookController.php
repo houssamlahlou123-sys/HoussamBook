@@ -69,4 +69,7 @@ class BookController extends Controller
         return back()->with('successModification', 'Password changed successfully.');
         
     }
+    public function resend(){
+        
+    }
 }
