@@ -51,4 +51,3 @@ Le schéma ci-dessous illustre le cycle de vie d'une requête HTTP au sein de **
 ![Architecture Technique HoussamBook](docs/architectureDB.png)
 
 
-🚀 Installation et Lancement en Local
